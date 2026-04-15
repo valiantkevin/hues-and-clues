@@ -16,6 +16,7 @@ import ScoreBlock from './components/ScoreBlock';
 import SetupScreen from './components/screens/SetupScreen';
 import PassGate from './components/screens/PassGate';
 import ClueEntryScreen from './components/screens/ClueEntryScreen';
+import GuessScreen from './components/screens/GuessScreen';
 
 const FONT_LINK = (() => {
   if (!document.querySelector('#hc-fonts')) {
@@ -141,7 +142,6 @@ function AIClueMode({ playerCount, onBack }) {
   const [clues, setClues]         = useState({ clue1:"", clue2:"" });
   const [guessing, setGuessing]   = useState(0);
   const [guesses, setGuesses]     = useState([]);
-  const [pendingGuess, setPendingGuess] = useState(null);
   const [scores, setScores]       = useState(Array(playerCount).fill(0));
   const [round, setRound]         = useState(1);
   const [hovered, setHovered]     = useState(null);
@@ -151,7 +151,6 @@ function AIClueMode({ playerCount, onBack }) {
     setPhase("loading");
     setGuesses([]);
     setGuessing(0);
-    setPendingGuess(null);
     const id = Math.floor(Math.random() * GRID.length);
     setTargetId(id);
     const fetched = await fetchAIClues(GRID[id]);
@@ -159,11 +158,9 @@ function AIClueMode({ playerCount, onBack }) {
     setPhase("clues"); // show both clues at once
   };
 
-  const confirmGuess = () => {
-    if (pendingGuess === null) return;
-    const next = [...guesses, pendingGuess];
+  const confirmGuess = (cellId) => {
+    const next = [...guesses, cellId];
     setGuesses(next);
-    setPendingGuess(null);
     if (next.length < playerCount) {
       setGuessing(g => g + 1);
     } else {
@@ -184,7 +181,6 @@ function AIClueMode({ playerCount, onBack }) {
     const o = [];
     if (phase === "reveal" && id === targetId) o.push("target");
     if (phase === "reveal") guesses.forEach((g,i) => { if (g === id) o.push(`p${i}`); });
-    if (phase === "guessing" && id === pendingGuess) o.push(`p${guessing}`);
     return [...new Set(o)];
   };
 
@@ -220,36 +216,26 @@ function AIClueMode({ playerCount, onBack }) {
 
       {phase === "guessing" && needsGate && (
         <PassGate playerName={names[guessing]} color={colors[guessing]} key={guessing}>
-          <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:12, width:"100%" }}>
-            <div style={{ display:"flex", gap:10, flexWrap:"wrap", justifyContent:"center", marginBottom:4 }}>
-              <ClueTag label="Clue 1" word={clues.clue1} />
-              <ClueTag label="Clue 2" word={clues.clue2} accent />
-            </div>
-            <TurnBanner color={colors[guessing]} label={`${names[guessing]} — tap your guess`} />
-            <ColorGrid getOverlay={getOverlay} isClickable hovered={hovered} setHovered={setHovered}
-              onCell={id => setPendingGuess(id)} playerColors={colors} />
-            <button onClick={confirmGuess} disabled={pendingGuess === null}
-              style={{ ...btn(colors[guessing]), opacity:pendingGuess===null?0.3:1 }}>
-              Confirm Guess
-            </button>
-          </div>
+          <GuessScreen
+            clues={clues}
+            playerName={names[guessing]}
+            playerColor={colors[guessing]}
+            playerColors={colors}
+            getOverlay={getOverlay}
+            onConfirm={confirmGuess}
+          />
         </PassGate>
       )}
 
       {phase === "guessing" && !needsGate && (
-        <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:12, width:"100%" }}>
-          <div style={{ display:"flex", gap:10, flexWrap:"wrap", justifyContent:"center", marginBottom:4 }}>
-            <ClueTag label="Clue 1" word={clues.clue1} />
-            <ClueTag label="Clue 2" word={clues.clue2} accent />
-          </div>
-          <TurnBanner color={colors[0]} label="Tap your guess" />
-          <ColorGrid getOverlay={getOverlay} isClickable hovered={hovered} setHovered={setHovered}
-            onCell={id => setPendingGuess(id)} playerColors={colors} />
-          <button onClick={confirmGuess} disabled={pendingGuess === null}
-            style={{ ...btn(colors[0]), opacity:pendingGuess===null?0.3:1 }}>
-            Confirm Guess
-          </button>
-        </div>
+        <GuessScreen
+          clues={clues}
+          playerName={names[0]}
+          playerColor={colors[0]}
+          playerColors={colors}
+          getOverlay={getOverlay}
+          onConfirm={confirmGuess}
+        />
       )}
 
       {phase !== "guessing" && (
