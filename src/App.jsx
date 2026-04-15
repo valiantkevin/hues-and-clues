@@ -36,69 +36,33 @@ async function validateClueWord(word) {
   if (word.length < 3)    return { ok: false, reason: "Too short — use a real descriptive word." };
   if (isColorWord(word))  return { ok: false, reason: "Color names aren't allowed! Try something more visual." };
 
-  const r = await apiFetch(`You are a judge in the board game "Hues and Clues", where players give one-word clues and an AI places that word on a color grid.
-
-Rate your confidence (0-10) in placing the word "${word}" on a specific region of a color grid.
-
-Scoring guide:
-- 8-10: Strong, near-universal color association. Almost everyone agrees. Examples: ember, ocean, grass, rust, banana, blood, lava, midnight, widow, coal, honey, brick, moss, copper
-- 5-7: Decent association but somewhat ambiguous or culturally specific. Examples: autumn, toxic, military, vintage
-- 0-4: Abstract, personal, or no dominant color. Examples: freedom, beautiful, work, fast, love, a persons name, made-up words
-
-Respond ONLY with JSON: {"confidence": 7, "reason": "one short phrase explaining the association or lack of it"}`, 100);
-
-  if (!r) return { ok: true };
-  const confidence = typeof r.confidence === "number" ? r.confidence : 0;
-  if (confidence < 5) {
-    return { ok: false, reason: r.reason ? `"${word}" — ${r.reason}` : `"${word}" is too abstract to place on the grid.` };
-  }
-  return { ok: true };
+  return apiFetch('validate', { word });
 }
 
 
 
 // ── API ───────────────────────────────────────────────────────────────────────
-async function apiFetch(prompt, maxTokens = 150) {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "claude-sonnet-4-20250514", max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }),
+async function apiFetch(endpoint, body) {
+  const res = await fetch(`/api/ai/${endpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
   });
-  const data = await res.json();
-  const text = data.content?.find(b => b.type === "text")?.text || "{}";
-  try { return JSON.parse(text.replace(/```json|```/g,"").trim()); } catch { return null; }
+  return res.json();
 }
 
 async function fetchAIClues(color) {
   const { hue, sat, light } = color;
-  const r = await apiFetch(`You are the clue-giver in "Hues and Clues". Secret color: hsl(${hue},${sat}%,${light}%) — hue ${hue}°, lightness ${light}%.
-Give 2 single evocative words. NOT color names. NOT light/dark. Good examples: ocean, rust, avocado, midnight, flamingo, ember, moss, coral, slate, peach.
-Respond ONLY with JSON: {"clue1":"word","clue2":"word"}`, 100);
-  return r || { clue1: "mystery", clue2: "unknown" };
+  return apiFetch('clues', { hue, sat, light });
 }
 
 async function fetchAISingleClue(clue, color) {
   const { hue, sat, light } = color;
-  const r = await apiFetch(`You are judging a clue in "Hues and Clues".
-Secret color: hsl(${hue},${sat}%,${light}%) — hue ${hue}°, lightness ${light}%.
-Grid: cols A–J (A=red 0°, B=36°, C=72°, D=108°, E=144°, F=180°, G=216°, H=252°, I=288°, J=violet 324°). Rows 1–10 (1=very dark, 10=very light).
-Player clue: "${clue}". Evaluate purely on real-world color associations. Ignore if it is a color name.
-Respond ONLY with JSON: {"col":"A","row":5,"reasoning":"one sentence"}`);
-  if (!r) return { id: Math.floor(Math.random() * GRID.length), reasoning: "Best guess!" };
-  const col = Math.max(0, COL_LABELS.indexOf((r.col || "E").toUpperCase()));
-  const row = Math.max(0, Math.min(9, (r.row || 5) - 1));
-  return { id: row * COLS + col, reasoning: r.reasoning || "" };
+  return apiFetch('judge', { clue, hue, sat, light });
 }
 
 async function fetchAIGuess(clue1, clue2) {
-  const r = await apiFetch(`You are a player in "Hues and Clues".
-Grid: cols A–J (A=red 0°…J=violet 324°). Rows 1–10 (1=very dark, 10=very light).
-Clues: "${clue1}" and "${clue2}". Pick the single best cell.
-Respond ONLY with JSON: {"col":"A","row":5,"reasoning":"one sentence"}`);
-  if (!r) return { id: Math.floor(Math.random() * GRID.length), reasoning: "Best guess!" };
-  const col = Math.max(0, COL_LABELS.indexOf((r.col || "E").toUpperCase()));
-  const row = Math.max(0, Math.min(9, (r.row || 5) - 1));
-  return { id: row * COLS + col, reasoning: r.reasoning || "" };
+  return apiFetch('guess', { clue1, clue2 });
 }
 
 
