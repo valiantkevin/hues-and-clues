@@ -15,6 +15,7 @@ import ScoreBar   from './components/ScoreBar';
 import ScoreBlock from './components/ScoreBlock';
 import SetupScreen from './components/screens/SetupScreen';
 import PassGate from './components/screens/PassGate';
+import ClueEntryScreen from './components/screens/ClueEntryScreen';
 
 const FONT_LINK = (() => {
   if (!document.querySelector('#hc-fonts')) {
@@ -359,29 +360,25 @@ function HumanClueMode({ playerCount, onBack }) {
 
         {phase === "cluing" && (
           <PassGate playerName={names[cluing]} color={colors[cluing]} key={cluing}>
-            <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:12 }}>
-              <Swatch id={targetId} showCoord />
-              <p style={{ margin:0, fontSize:"0.75rem", color:T.muted, fontFamily:T.sans, letterSpacing:"0.06em" }}>
-                One word — no color names · {cluing + 1} of {playerCount}
-              </p>
-              <div style={{ display:"flex", gap:8 }}>
-                <input value={currentInput}
-                  onChange={e => { setCurrentInput(e.target.value); setClueError(""); }}
-                  onKeyDown={e => e.key==="Enter" && !isValidating && submitClue()}
-                  placeholder="one word…"
-                  disabled={isValidating}
-                  style={{ ...inputSt, borderColor: clueError ? "#c94040" : isValidating ? T.faint : T.border }}
-                  autoFocus />
-                <button onClick={submitClue} disabled={!currentInput.trim() || isValidating}
-                  style={{ ...btn(isValidating ? T.muted : colors[cluing]), opacity:(!currentInput.trim()||isValidating)?0.4:1, minWidth:80, display:"flex", alignItems:"center", justifyContent:"center", gap:6 }}>
-                  {isValidating
-                    ? <><div style={{ width:10, height:10, borderRadius:"50%", border:"2px solid rgba(255,255,255,0.4)", borderTopColor:"#fff", animation:"spin 0.7s linear infinite" }} /> Checking</>
-                    : "Lock In"
+            <ClueEntryScreen
+              targetId={targetId}
+              playerIndex={cluing}
+              playerCount={playerCount}
+              playerColor={colors[cluing]}
+              onLockIn={async (word) => {
+                const result = await validateClueWord(word);
+                if (result.ok) {
+                  const next = [...clues, word];
+                  setClues(next);
+                  if (next.length < playerCount) {
+                    setCluing(c => c + 1);
+                  } else {
+                    runAI(next);
                   }
-                </button>
-              </div>
-              {clueError && <p style={{ margin:0, fontSize:"0.72rem", color:"#c94040", fontFamily:T.sans, fontWeight:700 }}>⚠ {clueError}</p>}
-            </div>
+                }
+                return result;
+              }}
+            />
           </PassGate>
         )}
 
