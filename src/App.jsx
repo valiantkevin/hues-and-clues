@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   T, ALL_COLORS, ALL_NAMES, GRID, COLS, ROWS, MAX_ROUNDS,
-  COL_LABELS, ROW_LABELS, calcPoints, btn, inputSt, isColorWord,
+  COL_LABELS, ROW_LABELS, calcPoints, btn, inputSt, isColorWord, hsl,
 } from './utils';
 import ClueTag    from './components/ClueTag';
 import PlayerDot  from './components/PlayerDot';
