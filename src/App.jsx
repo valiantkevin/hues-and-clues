@@ -17,6 +17,7 @@ import SetupScreen from './components/screens/SetupScreen';
 import PassGate from './components/screens/PassGate';
 import ClueEntryScreen from './components/screens/ClueEntryScreen';
 import GuessScreen from './components/screens/GuessScreen';
+import ScoreRevealScreen from './components/screens/ScoreRevealScreen';
 
 const FONT_LINK = (() => {
   if (!document.querySelector('#hc-fonts')) {
@@ -244,13 +245,14 @@ function AIClueMode({ playerCount, onBack }) {
       )}
 
       {phase === "reveal" && (
-        <RevealPanel targetId={targetId} onNext={nextRound} isLast={round >= MAX_ROUNDS}>
-          <div style={{ display:"flex", justifyContent:"center", gap:10, flexWrap:"wrap" }}>
-            {names.map((n,i) => (
-              <ScoreBlock key={i} label={n} color={colors[i]} pts={calcPoints(guesses[i], targetId)} />
-            ))}
-          </div>
-        </RevealPanel>
+        <ScoreRevealScreen
+          targetId={targetId}
+          guesses={guesses}
+          names={names}
+          colors={colors}
+          onNext={nextRound}
+          isLast={round >= MAX_ROUNDS}
+        />
       )}
 
       {phase !== "guessing" && <Legend />}
