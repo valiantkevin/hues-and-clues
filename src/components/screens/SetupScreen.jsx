@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { T, ALL_COLORS, btn } from '../../utils';
 
+const HUMAN_COLOR = '#7c5cbf';
+
 export default function SetupScreen({ onStart }) {
   const [mode, setMode] = useState(null);
   const [playerCount, setPlayerCount] = useState(2);
-  const HUMAN_COLOR = '#7c5cbf';
 
   return (
     <div style={{ display:"flex", flexDirection:"column", gap:20, alignItems:"center", width:"100%", maxWidth:520 }}>
