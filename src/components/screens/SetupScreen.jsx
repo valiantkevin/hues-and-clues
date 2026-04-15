@@ -4,6 +4,7 @@ import { T, ALL_COLORS, btn } from '../../utils';
 export default function SetupScreen({ onStart }) {
   const [mode, setMode] = useState(null);
   const [playerCount, setPlayerCount] = useState(2);
+  const HUMAN_COLOR = '#7c5cbf';
 
   return (
     <div style={{ display:"flex", flexDirection:"column", gap:20, alignItems:"center", width:"100%", maxWidth:520 }}>
@@ -12,7 +13,7 @@ export default function SetupScreen({ onStart }) {
         <div style={{ display:"flex", gap:12, width:"100%" }}>
           {[
             { key:"ai",    emoji:"🤖", title:"AI gives clues",    desc:"AI picks a secret color & gives two hints. Everyone guesses.", color:T.accent },
-            { key:"human", emoji:"🧠", title:"Players give clues", desc:"Everyone sees the color & gives one word. AI judges closest.", color:"#7c5cbf" },
+            { key:"human", emoji:"🧠", title:"Players give clues", desc:"Everyone sees the color & gives one word. AI judges closest.", color:HUMAN_COLOR },
           ].map(({ key, emoji, title, desc, color }) => {
             const selected = mode === key;
             return (
@@ -60,9 +61,9 @@ export default function SetupScreen({ onStart }) {
       <div style={{ width:"100%", height:"1px", background:T.border }} />
 
       <button
-        onClick={() => mode && onStart(mode, playerCount)}
+        onClick={() => onStart(mode, playerCount)}
         disabled={!mode}
-        style={{ ...btn(mode?(mode==="ai"?"#b85c3a":"#7c5cbf"):"#ccc", true), width:"100%", opacity:mode?1:0.35, letterSpacing:"0.15em" }}
+        style={{ ...btn(mode?(mode==="ai"?"#b85c3a":HUMAN_COLOR):"#ccc", true), width:"100%", opacity:mode?1:0.35, letterSpacing:"0.15em" }}
       >
         {mode ? "Start Game →" : "Select a mode to begin"}
       </button>
