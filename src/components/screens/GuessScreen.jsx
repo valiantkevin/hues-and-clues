@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { T, btn } from '../../utils';
+import { btn } from '../../utils';
 import ColorGrid from '../ColorGrid';
 import ClueTag from '../ClueTag';
 import TurnBanner from '../TurnBanner';
