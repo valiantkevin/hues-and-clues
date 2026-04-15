@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/experimental-ct-react';
-import { GridStory, ClickableGridStory, NonClickableGridStory, OverlayGridStory } from '../../src/components/ColorGridStories';
+import { GridStory, ClickableGridStory, NonClickableGridStory, OverlayGridStory } from './ColorGridStories';
 
 test('renders 100 cells', async ({ mount }) => {
   const component = await mount(<GridStory />);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   T, ALL_COLORS, ALL_NAMES, GRID, COLS, ROWS, MAX_ROUNDS,
-  COL_LABELS, ROW_LABELS, calcPoints, btn, inputSt, isColorWord, hsl,
+  COL_LABELS, ROW_LABELS, calcPoints, btn, inputSt, isColorWord,
 } from './utils';
 import ClueTag    from './components/ClueTag';
 import ColorGrid  from './components/ColorGrid';
