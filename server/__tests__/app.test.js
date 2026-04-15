@@ -3,6 +3,7 @@ import app from '../app.js';
 
 function mockClaude(jsonString) {
   vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+    ok: true,
     json: async () => ({ content: [{ type: 'text', text: jsonString }] }),
   });
 }
@@ -59,6 +60,17 @@ test('POST /api/ai/validate returns ok:false for abstract word', async () => {
   const data = await res.json();
   expect(data.ok).toBe(false);
   expect(data.reason).toContain('freedom');
+});
+
+test('POST /api/ai/validate returns ok:true fallback on unparseable AI response', async () => {
+  mockClaude('bad json');
+  const res = await app.request('/api/ai/validate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ word: 'ember' }),
+  });
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual({ ok: true });
 });
 
 // ── /api/ai/judge ─────────────────────────────────────────────────────────────

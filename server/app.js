@@ -2,30 +2,43 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 
 const app = new Hono();
-app.use('/api/*', cors());
+app.use('/api/*', cors({ origin: process.env.ALLOWED_ORIGIN || 'http://localhost:5173' }));
 
 const AI_URL     = 'https://api.anthropic.com/v1/messages';
 const MODEL      = 'claude-sonnet-4-20250514';
 const COLS       = 10;
 const COL_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 
+function colRowToId(col, row) {
+  const c = Math.max(0, COL_LABELS.indexOf((col || 'E').trim().toUpperCase()));
+  const r = Math.max(0, Math.min(9, (row || 5) - 1));
+  return r * COLS + c;
+}
+
 async function claude(prompt, maxTokens = 150) {
-  const res = await fetch(AI_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': process.env.ANTHROPIC_API_KEY,
-      'anthropic-version': '2023-06-01',
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: maxTokens,
-      messages: [{ role: 'user', content: prompt }],
-    }),
-  });
-  const data = await res.json();
-  const text = data.content?.find(b => b.type === 'text')?.text || '{}';
-  try { return JSON.parse(text.replace(/```json|```/g, '').trim()); } catch { return null; }
+  try {
+    const res = await fetch(AI_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': process.env.ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: maxTokens,
+        messages: [{ role: 'user', content: prompt }],
+      }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data.content) return null;
+    const text = data.content.find(b => b.type === 'text')?.text || '';
+    if (!text) return null;
+    return JSON.parse(text.replace(/```json|```/g, '').trim());
+  } catch {
+    return null;
+  }
 }
 
 app.post('/api/ai/clues', async (c) => {
@@ -75,9 +88,7 @@ Player clue: "${clue}". Evaluate purely on real-world color associations. Ignore
 Respond ONLY with JSON: {"col":"A","row":5,"reasoning":"one sentence"}`,
   );
   if (!r) return c.json({ id: Math.floor(Math.random() * 100), reasoning: 'Best guess!' });
-  const col = Math.max(0, COL_LABELS.indexOf((r.col || 'E').toUpperCase()));
-  const row = Math.max(0, Math.min(9, (r.row || 5) - 1));
-  return c.json({ id: row * COLS + col, reasoning: r.reasoning || '' });
+  return c.json({ id: colRowToId(r.col, r.row), reasoning: r.reasoning || '' });
 });
 
 app.post('/api/ai/guess', async (c) => {
@@ -89,9 +100,7 @@ Clues: "${clue1}" and "${clue2}". Pick the single best cell.
 Respond ONLY with JSON: {"col":"A","row":5,"reasoning":"one sentence"}`,
   );
   if (!r) return c.json({ id: Math.floor(Math.random() * 100), reasoning: 'Best guess!' });
-  const col = Math.max(0, COL_LABELS.indexOf((r.col || 'E').toUpperCase()));
-  const row = Math.max(0, Math.min(9, (r.row || 5) - 1));
-  return c.json({ id: row * COLS + col, reasoning: r.reasoning || '' });
+  return c.json({ id: colRowToId(r.col, r.row), reasoning: r.reasoning || '' });
 });
 
 export default app;
