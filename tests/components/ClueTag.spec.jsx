@@ -12,7 +12,7 @@ test('shows ellipsis when word is empty', async ({ mount }) => {
   await expect(component.getByText('…')).toBeVisible();
 });
 
-test('accent prop renders with inverted background', async ({ mount }) => {
+test('accent prop does not break rendering', async ({ mount }) => {
   const component = await mount(<ClueTag label="Clue 2" word="ember" accent />);
   await expect(component.getByText('ember')).toBeVisible();
   await expect(component.getByText('Clue 2')).toBeVisible();
