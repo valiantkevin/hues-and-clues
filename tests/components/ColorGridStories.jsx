@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ColorGrid from './ColorGrid';
+import ColorGrid from '../../src/components/ColorGrid';
 
 export function GridStory() {
   const [hovered, setHovered] = useState(null);
