@@ -12,12 +12,17 @@ export default function ClueEntryScreen({ targetId, playerIndex, playerCount, pl
     if (!word || loading) return;
     setLoading(true);
     setError('');
-    const result = await onLockIn(word);
-    setLoading(false);
-    if (!result.ok) {
-      setError(result.reason || 'Invalid clue.');
-    } else {
-      setValue('');
+    try {
+      const result = await onLockIn(word);
+      if (!result.ok) {
+        setError(result.reason || 'Invalid clue.');
+      } else {
+        setValue('');
+      }
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 

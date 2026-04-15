@@ -281,9 +281,6 @@ function HumanClueMode({ playerCount, onBack }) {
   const [targetId, setTargetId]     = useState(null);
   const [cluing, setCluing]         = useState(0);
   const [clues, setClues]           = useState([]);
-  const [currentInput, setCurrentInput] = useState("");
-  const [clueError, setClueError]   = useState("");
-  const [isValidating, setIsValidating] = useState(false);
   const [aiGuesses, setAiGuesses]   = useState([]);
   const [scores, setScores]         = useState(Array(playerCount).fill(0));
   const [round, setRound]           = useState(1);
@@ -295,29 +292,8 @@ function HumanClueMode({ playerCount, onBack }) {
     setTargetId(id);
     setClues([]);
     setCluing(0);
-    setCurrentInput("");
-    setClueError("");
     setAiGuesses([]);
     setPhase("cluing");
-  };
-
-  const submitClue = async () => {
-    const word = currentInput.trim();
-    if (!word || isValidating) return;
-    setIsValidating(true);
-    setClueError("");
-    const result = await validateClueWord(word);
-    setIsValidating(false);
-    if (!result.ok) { setClueError(result.reason); return; }
-    const next = [...clues, word];
-    setClues(next);
-    setCurrentInput("");
-    setClueError("");
-    if (next.length < playerCount) {
-      setCluing(c => c + 1);
-    } else {
-      runAI(next);
-    }
   };
 
   const runAI = async (finalClues) => {
