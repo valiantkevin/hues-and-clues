@@ -1,0 +1,120 @@
+import { vi, test, expect, afterEach } from 'vitest';
+import app from '../app.js';
+
+function mockClaude(jsonString) {
+  vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+    json: async () => ({ content: [{ type: 'text', text: jsonString }] }),
+  });
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+// ── /api/ai/clues ─────────────────────────────────────────────────────────────
+
+test('POST /api/ai/clues returns clue words', async () => {
+  mockClaude('{"clue1":"ocean","clue2":"ember"}');
+  const res = await app.request('/api/ai/clues', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ hue: 180, sat: 78, light: 50 }),
+  });
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual({ clue1: 'ocean', clue2: 'ember' });
+});
+
+test('POST /api/ai/clues returns fallback on unparseable AI response', async () => {
+  mockClaude('not valid json at all');
+  const res = await app.request('/api/ai/clues', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ hue: 0, sat: 78, light: 50 }),
+  });
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual({ clue1: 'mystery', clue2: 'unknown' });
+});
+
+// ── /api/ai/validate ──────────────────────────────────────────────────────────
+
+test('POST /api/ai/validate returns ok:true for high-confidence word', async () => {
+  mockClaude('{"confidence":8,"reason":"universal fire association"}');
+  const res = await app.request('/api/ai/validate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ word: 'ember' }),
+  });
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual({ ok: true });
+});
+
+test('POST /api/ai/validate returns ok:false for abstract word', async () => {
+  mockClaude('{"confidence":2,"reason":"no dominant color association"}');
+  const res = await app.request('/api/ai/validate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ word: 'freedom' }),
+  });
+  expect(res.status).toBe(200);
+  const data = await res.json();
+  expect(data.ok).toBe(false);
+  expect(data.reason).toContain('freedom');
+});
+
+// ── /api/ai/judge ─────────────────────────────────────────────────────────────
+
+test('POST /api/ai/judge converts col/row to cell id', async () => {
+  // col E = index 4, row 5 (1-based) = index 4 (0-based), id = 4*10+4 = 44
+  mockClaude('{"col":"E","row":5,"reasoning":"ocean is blue-green"}');
+  const res = await app.request('/api/ai/judge', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clue: 'ocean', hue: 180, sat: 78, light: 50 }),
+  });
+  expect(res.status).toBe(200);
+  const data = await res.json();
+  expect(data.id).toBe(44);
+  expect(data.reasoning).toBe('ocean is blue-green');
+});
+
+test('POST /api/ai/judge returns fallback on bad AI response', async () => {
+  mockClaude('bad json');
+  const res = await app.request('/api/ai/judge', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clue: 'ember', hue: 0, sat: 78, light: 50 }),
+  });
+  expect(res.status).toBe(200);
+  const data = await res.json();
+  expect(typeof data.id).toBe('number');
+  expect(data.reasoning).toBe('Best guess!');
+});
+
+// ── /api/ai/guess ─────────────────────────────────────────────────────────────
+
+test('POST /api/ai/guess converts col/row to cell id', async () => {
+  // col A = 0, row 1 (1-based) = 0 (0-based), id = 0*10+0 = 0
+  mockClaude('{"col":"A","row":1,"reasoning":"deep red"}');
+  const res = await app.request('/api/ai/guess', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clue1: 'ember', clue2: 'rust' }),
+  });
+  expect(res.status).toBe(200);
+  const data = await res.json();
+  expect(data.id).toBe(0);
+  expect(data.reasoning).toBe('deep red');
+});
+
+test('POST /api/ai/guess returns fallback on bad AI response', async () => {
+  mockClaude('bad json');
+  const res = await app.request('/api/ai/guess', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clue1: 'ember', clue2: 'rust' }),
+  });
+  expect(res.status).toBe(200);
+  const data = await res.json();
+  expect(typeof data.id).toBe('number');
+  expect(data.reasoning).toBe('Best guess!');
+});
