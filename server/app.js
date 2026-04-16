@@ -86,7 +86,7 @@ app.post('/api/ai/judge', async (c) => {
   const cached = lookupWord(clue);
   if (cached) {
     if (cached.ok) return c.json({ id: colRowToId(cached.col, cached.row), reasoning: cached.reasoning || '' });
-    return c.json({ id: Math.floor(Math.random() * 100), reasoning: 'Best guess!' });
+    return c.json({ id: Math.floor(Math.random() * COLS * COLS), reasoning: 'Best guess!' });
   }
   const r = await claude(
     `You are judging a clue in "Hues and Clues".
@@ -95,7 +95,7 @@ Grid: cols A–J (A=red 0°, B=36°, C=72°, D=108°, E=144°, F=180°, G=216°,
 Player clue: "${clue}". Evaluate purely on real-world color associations. Ignore if it is a color name.
 Respond ONLY with JSON: {"col":"A","row":5,"reasoning":"one sentence"}`,
   );
-  if (!r) return c.json({ id: Math.floor(Math.random() * 100), reasoning: 'Best guess!' });
+  if (!r) return c.json({ id: Math.floor(Math.random() * COLS * COLS), reasoning: 'Best guess!' });
   return c.json({ id: colRowToId(r.col, r.row), reasoning: r.reasoning || '' });
 });
 
@@ -107,7 +107,7 @@ Grid: cols A–J (A=red 0°…J=violet 324°). Rows 1–10 (1=very dark, 10=very
 Clues: "${clue1}" and "${clue2}". Pick the single best cell.
 Respond ONLY with JSON: {"col":"A","row":5,"reasoning":"one sentence"}`,
   );
-  if (!r) return c.json({ id: Math.floor(Math.random() * 100), reasoning: 'Best guess!' });
+  if (!r) return c.json({ id: Math.floor(Math.random() * COLS * COLS), reasoning: 'Best guess!' });
   return c.json({ id: colRowToId(r.col, r.row), reasoning: r.reasoning || '' });
 });
 
