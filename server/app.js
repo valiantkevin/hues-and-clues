@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import { lookupWord } from './wordLibrary.js';
 
 const app = new Hono();
 app.use('/api/*', cors({ origin: process.env.ALLOWED_ORIGIN || 'http://localhost:5173' }));
@@ -54,6 +55,8 @@ Respond ONLY with JSON: {"clue1":"word","clue2":"word"}`,
 
 app.post('/api/ai/validate', async (c) => {
   const { word } = await c.req.json();
+  const cached = lookupWord(word);
+  if (cached) return c.json({ ok: cached.ok, ...(cached.reason ? { reason: cached.reason } : {}) });
   const r = await claude(
     `You are a judge in the board game "Hues and Clues", where players give one-word clues and an AI places that word on a color grid.
 
@@ -80,6 +83,11 @@ Respond ONLY with JSON: {"confidence": 7, "reason": "one short phrase explaining
 
 app.post('/api/ai/judge', async (c) => {
   const { clue, hue, sat, light } = await c.req.json();
+  const cached = lookupWord(clue);
+  if (cached) {
+    if (cached.ok) return c.json({ id: colRowToId(cached.col, cached.row), reasoning: cached.reasoning || '' });
+    return c.json({ id: Math.floor(Math.random() * 100), reasoning: 'Best guess!' });
+  }
   const r = await claude(
     `You are judging a clue in "Hues and Clues".
 Secret color: hsl(${hue},${sat}%,${light}%) — hue ${hue}°, lightness ${light}%.

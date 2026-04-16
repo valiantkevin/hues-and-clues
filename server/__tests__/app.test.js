@@ -1,5 +1,10 @@
 import { vi, test, expect, afterEach } from 'vitest';
 import app from '../app.js';
+import { lookupWord } from '../wordLibrary.js';
+
+vi.mock('../wordLibrary.js', () => ({
+  lookupWord: vi.fn().mockReturnValue(null),
+}));
 
 function mockClaude(jsonString) {
   vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
@@ -10,6 +15,7 @@ function mockClaude(jsonString) {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  lookupWord.mockReturnValue(null);
 });
 
 // ── /api/ai/clues ─────────────────────────────────────────────────────────────
@@ -129,4 +135,63 @@ test('POST /api/ai/guess returns fallback on bad AI response', async () => {
   const data = await res.json();
   expect(typeof data.id).toBe('number');
   expect(data.reasoning).toBe('Best guess!');
+});
+
+// ── library cache hits ────────────────────────────────────────────────────────
+
+test('POST /api/ai/validate returns cached rejection without calling AI', async () => {
+  const fetchSpy = vi.spyOn(globalThis, 'fetch');
+  lookupWord.mockReturnValueOnce({ ok: false, reason: '"freedom" — too abstract to place on the grid' });
+  const res = await app.request('/api/ai/validate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ word: 'freedom' }),
+  });
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual({ ok: false, reason: '"freedom" — too abstract to place on the grid' });
+  expect(fetchSpy).not.toHaveBeenCalled();
+});
+
+test('POST /api/ai/validate returns cached ok:true without calling AI', async () => {
+  const fetchSpy = vi.spyOn(globalThis, 'fetch');
+  lookupWord.mockReturnValueOnce({ ok: true, col: 'B', row: 3, reasoning: 'deep red-orange' });
+  const res = await app.request('/api/ai/validate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ word: 'ember' }),
+  });
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual({ ok: true });
+  expect(fetchSpy).not.toHaveBeenCalled();
+});
+
+test('POST /api/ai/judge returns cached col/row as id without calling AI', async () => {
+  // col B = index 1, row 3 (1-based) → r = 3-1 = 2 (0-based), id = 2*10+1 = 21
+  const fetchSpy = vi.spyOn(globalThis, 'fetch');
+  lookupWord.mockReturnValueOnce({ ok: true, col: 'B', row: 3, reasoning: 'deep red-orange' });
+  const res = await app.request('/api/ai/judge', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clue: 'ember', hue: 15, sat: 80, light: 30 }),
+  });
+  expect(res.status).toBe(200);
+  const data = await res.json();
+  expect(data.id).toBe(21);
+  expect(data.reasoning).toBe('deep red-orange');
+  expect(fetchSpy).not.toHaveBeenCalled();
+});
+
+test('POST /api/ai/judge returns fallback for cached invalid word without calling AI', async () => {
+  const fetchSpy = vi.spyOn(globalThis, 'fetch');
+  lookupWord.mockReturnValueOnce({ ok: false, reason: '"freedom" — too abstract' });
+  const res = await app.request('/api/ai/judge', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clue: 'freedom', hue: 0, sat: 50, light: 50 }),
+  });
+  expect(res.status).toBe(200);
+  const data = await res.json();
+  expect(typeof data.id).toBe('number');
+  expect(data.reasoning).toBe('Best guess!');
+  expect(fetchSpy).not.toHaveBeenCalled();
 });
