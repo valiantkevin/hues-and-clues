@@ -7,12 +7,13 @@
  * Requires ANTHROPIC_API_KEY in server/.env (or environment).
  */
 
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { join, dirname } from 'path';
 
 const ROOT        = join(dirname(fileURLToPath(import.meta.url)), '..');
+dotenv.config({ path: join(ROOT, '.env') }); // load server/.env regardless of cwd
 const LIBRARY_PATH = join(ROOT, 'data/word-library.json');
 const AI_URL      = 'https://api.anthropic.com/v1/messages';
 const MODEL       = 'claude-sonnet-4-20250514';
@@ -143,10 +144,14 @@ async function main() {
         const j = await judgeWord(word);
         await sleep(DELAY_MS);
 
+        const col = (j.col || '').trim().toUpperCase();
+        if (!['A','B','C','D','E','F','G','H','I','J'].includes(col)) {
+          throw new Error(`Unexpected col "${j.col}" from AI for word "${word}"`);
+        }
         library[key] = {
           ok: true,
-          col: (j.col || 'E').trim().toUpperCase(),
-          row: Math.max(1, Math.min(10, j.row || 5)),
+          col,
+          row: Math.max(1, Math.min(10, Math.round(j.row || 5))),
           reasoning: j.reasoning || '',
         };
         console.log(`ok → ${library[key].col}${library[key].row}`);
