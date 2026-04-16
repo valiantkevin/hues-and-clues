@@ -155,6 +155,8 @@ async function main() {
       added++;
     } catch (err) {
       console.log(`ERROR: ${err.message}`);
+    } finally {
+      await sleep(DELAY_MS);
     }
   }
 
