@@ -1,1 +1,440 @@
-{}
+{
+  "ember": {
+    "ok": true,
+    "col": "C",
+    "row": 3,
+    "reasoning": "Ember evokes the deep orange-red glow of dying coals, which corresponds to the orange hue around 72° with a dark, intense saturation."
+  },
+  "lava": {
+    "ok": true,
+    "col": "A",
+    "row": 3,
+    "reasoning": "Lava is typically a bright, intense red-orange color that glows hot, corresponding to the red hue column with moderately dark saturation due to its glowing intensity."
+  },
+  "blood": {
+    "ok": true,
+    "col": "A",
+    "row": 3,
+    "reasoning": "Blood is a deep, dark red color that corresponds to the red hue at 0° with low lightness due to its rich, dark appearance."
+  },
+  "crimson": {
+    "ok": true,
+    "col": "A",
+    "row": 3,
+    "reasoning": "Crimson is a deep, dark red color that corresponds to the red hue at 0° with low lightness."
+  },
+  "cherry": {
+    "ok": true,
+    "col": "A",
+    "row": 3,
+    "reasoning": "Cherry is associated with a deep, rich red color that is quite dark and saturated."
+  },
+  "ruby": {
+    "ok": true,
+    "col": "A",
+    "row": 3,
+    "reasoning": "Ruby is a deep, dark red gemstone color that corresponds to the red hue at 0° with relatively low lightness."
+  },
+  "scarlet": {
+    "ok": true,
+    "col": "A",
+    "row": 6,
+    "reasoning": "Scarlet is a bright, vivid red color that corresponds to the red hue at 0° with moderate to high lightness."
+  },
+  "rust": {
+    "ok": true,
+    "col": "A",
+    "row": 3,
+    "reasoning": "Rust is a reddish-brown color that falls in the red hue range but appears quite dark due to its brown undertones."
+  },
+  "brick": {
+    "ok": true,
+    "col": "A",
+    "row": 3,
+    "reasoning": "Brick is associated with a dark reddish-brown color, corresponding to the red hue at 0° with low lightness."
+  },
+  "terracotta": {
+    "ok": true,
+    "col": "A",
+    "row": 4,
+    "reasoning": "Terracotta is a warm reddish-orange earthenware color that falls in the red hue range with medium-dark saturation."
+  },
+  "copper": {
+    "ok": true,
+    "col": "A",
+    "row": 4,
+    "reasoning": "Copper metal has a reddish-orange hue that corresponds to the red section of the spectrum, with a moderately dark tone due to its metallic nature."
+  },
+  "clay": {
+    "ok": true,
+    "col": "C",
+    "row": 4,
+    "reasoning": "Clay is typically an earthy orange-brown color, which corresponds to the orange hue range around 72° with a relatively dark tone."
+  },
+  "lime": {
+    "ok": true,
+    "col": "D",
+    "row": 8,
+    "reasoning": "Lime is a bright yellow-green color that corresponds to approximately 108° on the hue wheel with high lightness."
+  },
+  "citrus": {
+    "ok": true,
+    "col": "C",
+    "row": 8,
+    "reasoning": "Citrus fruits are typically bright orange-yellow colors, which corresponds to the 72° hue range with high lightness."
+  },
+  "banana": {
+    "ok": true,
+    "col": "B",
+    "row": 8,
+    "reasoning": "Bananas are yellow, which corresponds to approximately 36° on the hue wheel, and they are quite light in color."
+  },
+  "mustard": {
+    "ok": true,
+    "col": "D",
+    "row": 7,
+    "reasoning": "Mustard is a yellow-green condiment color that corresponds to approximately 108° on the hue wheel with medium-light brightness."
+  },
+  "gold": {
+    "ok": true,
+    "col": "C",
+    "row": 8,
+    "reasoning": "Gold is a bright yellow-orange metallic color that corresponds to approximately 72° on the hue wheel and has high lightness."
+  },
+  "butter": {
+    "ok": true,
+    "col": "C",
+    "row": 8,
+    "reasoning": "Butter is a pale yellow color, which corresponds to the yellow hue around 72° and a light tone."
+  },
+  "grass": {
+    "ok": true,
+    "col": "D",
+    "row": 4,
+    "reasoning": "Grass is typically a medium-dark green color, which corresponds to the green hue at 108° with moderate darkness."
+  },
+  "fern": {
+    "ok": true,
+    "col": "D",
+    "row": 4,
+    "reasoning": "Ferns are typically a medium-dark green color, which corresponds to the green hue around 108° with lower lightness."
+  },
+  "leaf": {
+    "ok": true,
+    "col": "D",
+    "row": 4,
+    "reasoning": "A leaf is typically green, which corresponds to around 108° on the color wheel, and most leaves are a medium-dark green shade."
+  },
+  "shamrock": {
+    "ok": true,
+    "col": "D",
+    "row": 5,
+    "reasoning": "Shamrocks are associated with bright green color, which corresponds to approximately 108° on the hue wheel with medium lightness."
+  },
+  "jungle": {
+    "ok": true,
+    "col": "D",
+    "row": 3,
+    "reasoning": "Jungles are associated with deep, dark green foliage and vegetation."
+  },
+  "mint": {
+    "ok": true,
+    "col": "D",
+    "row": 8,
+    "reasoning": "Mint is associated with a light green color, which corresponds to the green hue range around 108° with high lightness."
+  },
+  "sage": {
+    "ok": true,
+    "col": "D",
+    "row": 4,
+    "reasoning": "Sage is a muted gray-green herb color that corresponds to the green hue range around 108° with a darker, desaturated appearance."
+  },
+  "seafoam": {
+    "ok": true,
+    "col": "E",
+    "row": 7,
+    "reasoning": "Seafoam is a pale blue-green color typically found in ocean foam, corresponding to the cyan-green hue range with high lightness."
+  },
+  "avocado": {
+    "ok": true,
+    "col": "D",
+    "row": 4,
+    "reasoning": "Avocado has a dark yellowish-green color, which corresponds to around 108° on the hue spectrum with relatively low lightness."
+  },
+  "moss": {
+    "ok": true,
+    "col": "D",
+    "row": 3,
+    "reasoning": "Moss is typically a dark yellowish-green color, which corresponds to around 108° on the color wheel with low lightness."
+  },
+  "olive": {
+    "ok": true,
+    "col": "D",
+    "row": 3,
+    "reasoning": "Olive color is a dark yellowish-green, which corresponds to the 108° hue range and appears quite dark in saturation."
+  },
+  "turquoise": {
+    "ok": true,
+    "col": "F",
+    "row": 7,
+    "reasoning": "Turquoise is a blue-green color that sits between blue and cyan on the color wheel, corresponding to approximately 180° hue with medium-high lightness."
+  },
+  "teal": {
+    "ok": true,
+    "col": "F",
+    "row": 6,
+    "reasoning": "Teal is a blue-green color that corresponds to approximately 180° on the color wheel with medium brightness."
+  },
+  "aqua": {
+    "ok": true,
+    "col": "F",
+    "row": 7,
+    "reasoning": "Aqua is a light blue-green color that corresponds to cyan (180°) with moderate to high lightness."
+  },
+  "lagoon": {
+    "ok": true,
+    "col": "F",
+    "row": 7,
+    "reasoning": "A lagoon is typically associated with turquoise-blue tropical waters, which corresponds to the cyan-blue hue around 180° with moderate-to-light saturation."
+  },
+  "ocean": {
+    "ok": true,
+    "col": "F",
+    "row": 4,
+    "reasoning": "Ocean water appears as a deep blue-cyan color, which corresponds to 180° on the color wheel at a moderately dark saturation level."
+  },
+  "steel": {
+    "ok": true,
+    "col": "G",
+    "row": 3,
+    "reasoning": "Steel is typically a dark bluish-gray metallic color, which corresponds to the blue-gray hue range around 216° with low lightness due to its metallic darkness."
+  },
+  "denim": {
+    "ok": true,
+    "col": "F",
+    "row": 4,
+    "reasoning": "Denim is typically a medium-dark blue color, which corresponds to the cyan-blue hue around 180° with relatively low lightness."
+  },
+  "cobalt": {
+    "ok": true,
+    "col": "G",
+    "row": 3,
+    "reasoning": "Cobalt is associated with a deep, dark blue color, which corresponds to the blue hue range around 216° with low lightness."
+  },
+  "cornflower": {
+    "ok": true,
+    "col": "I",
+    "row": 7,
+    "reasoning": "Cornflower blue is a medium-light blue color that corresponds to approximately 240° hue, placing it closest to column I at 288° with a fairly light saturation."
+  },
+  "sky": {
+    "ok": true,
+    "col": "F",
+    "row": 8,
+    "reasoning": "Sky is associated with light blue color, which corresponds to around 180° on the hue wheel and a fairly light saturation."
+  },
+  "navy": {
+    "ok": true,
+    "col": "G",
+    "row": 2,
+    "reasoning": "Navy is a very dark blue color, corresponding to the blue hue around 216° and a very dark saturation level."
+  },
+  "midnight": {
+    "ok": true,
+    "col": "A",
+    "row": 1,
+    "reasoning": "Midnight represents the darkest time of night, which corresponds to very dark colors, and while technically black, it's often associated with deep dark reds or the darkest end of the color spectrum."
+  },
+  "indigo": {
+    "ok": true,
+    "col": "I",
+    "row": 3,
+    "reasoning": "Indigo is a deep blue-violet color that corresponds to approximately 288° on the hue spectrum and appears as a dark shade."
+  },
+  "twilight": {
+    "ok": true,
+    "col": "H",
+    "row": 3,
+    "reasoning": "Twilight is associated with deep purple-blue hues seen in the sky during dusk, which corresponds to the violet-blue range at a dark saturation level."
+  },
+  "sapphire": {
+    "ok": true,
+    "col": "F",
+    "row": 3,
+    "reasoning": "Sapphire is typically a deep, rich blue gemstone color, which corresponds to the 180° hue (cyan-blue) at a dark saturation level."
+  },
+  "grape": {
+    "ok": true,
+    "col": "I",
+    "row": 3,
+    "reasoning": "Grapes are typically deep purple in color, which corresponds to the violet-purple hue range around 288° with a dark saturation level."
+  },
+  "plum": {
+    "ok": true,
+    "col": "I",
+    "row": 3,
+    "reasoning": "Plum is a deep purple-red color that corresponds to the violet-magenta hue range around 288° with dark saturation."
+  },
+  "eggplant": {
+    "ok": true,
+    "col": "I",
+    "row": 3,
+    "reasoning": "Eggplant is a deep purple color, which corresponds to the violet/purple hue range around 288° with dark saturation."
+  },
+  "amethyst": {
+    "ok": true,
+    "col": "I",
+    "row": 6,
+    "reasoning": "Amethyst is a purple gemstone with violet hues, corresponding to the 288° hue range, with medium-light saturation typical of the mineral."
+  },
+  "violet": {
+    "ok": true,
+    "col": "J",
+    "row": 5,
+    "reasoning": "Violet corresponds to the violet hue at 324° on the color wheel with medium saturation and lightness."
+  },
+  "lavender": {
+    "ok": true,
+    "col": "I",
+    "row": 8,
+    "reasoning": "Lavender is a light purple color that corresponds to the violet-purple hue range around 288° with high lightness."
+  },
+  "flamingo": {
+    "ok": true,
+    "col": "A",
+    "row": 7,
+    "reasoning": "Flamingos are known for their bright pink coloration, which corresponds to the red hue family at a moderately light saturation."
+  },
+  "rose": {
+    "ok": true,
+    "col": "A",
+    "row": 7,
+    "reasoning": "A rose is typically a pink to red color, which corresponds to the red hue column A, with a moderately light brightness around row 7."
+  },
+  "blush": {
+    "ok": true,
+    "col": "A",
+    "row": 8,
+    "reasoning": "Blush refers to the light pinkish-red color that appears on cheeks when someone is embarrassed or excited, which corresponds to a red hue at a fairly light saturation."
+  },
+  "coral": {
+    "ok": true,
+    "col": "B",
+    "row": 7,
+    "reasoning": "Coral is a warm orange-pink color that sits between red and orange on the color wheel with a moderately light saturation."
+  },
+  "fuchsia": {
+    "ok": true,
+    "col": "I",
+    "row": 7,
+    "reasoning": "Fuchsia is a bright magenta-pink color that corresponds to the purple-pink hue range around 288° with moderately high lightness."
+  },
+  "magenta": {
+    "ok": true,
+    "col": "I",
+    "row": 7,
+    "reasoning": "Magenta is a bright purplish-red color that corresponds to the 288° hue range with moderately high lightness."
+  },
+  "coal": {
+    "ok": true,
+    "col": "A",
+    "row": 1,
+    "reasoning": "Coal is characteristically black, which corresponds to the darkest shade (row 1) and red is the closest starting point on the hue spectrum for very dark colors."
+  },
+  "charcoal": {
+    "ok": true,
+    "col": "A",
+    "row": 2,
+    "reasoning": "Charcoal is a very dark grayish-black color, which corresponds to the darkest end of the lightness scale near black."
+  },
+  "ebony": {
+    "ok": true,
+    "col": "A",
+    "row": 1,
+    "reasoning": "Ebony is a very dark, nearly black wood that would be positioned at the darkest row with minimal hue distinction."
+  },
+  "shadow": {
+    "ok": true,
+    "col": "A",
+    "row": 2,
+    "reasoning": "Shadows are typically very dark and often appear black or deep gray, which corresponds to the darkest end of the lightness scale."
+  },
+  "onyx": {
+    "ok": true,
+    "col": "A",
+    "row": 1,
+    "reasoning": "Onyx is a deep black gemstone, which corresponds to the darkest value on the red column of the color grid."
+  },
+  "snow": {
+    "ok": true,
+    "col": "A",
+    "row": 10,
+    "reasoning": "Snow is pure white, which corresponds to the lightest possible shade on the grid."
+  },
+  "ivory": {
+    "ok": true,
+    "col": "B",
+    "row": 9,
+    "reasoning": "Ivory is a very light, warm off-white color with subtle yellow undertones, placing it in the light orange-yellow region of the grid."
+  },
+  "cream": {
+    "ok": true,
+    "col": "B",
+    "row": 9,
+    "reasoning": "Cream is a very light, warm off-white color with subtle yellow undertones, placing it in the light orange-yellow region of the color spectrum."
+  },
+  "pearl": {
+    "ok": true,
+    "col": "A",
+    "row": 9,
+    "reasoning": "Pearls are typically very light, lustrous white with subtle warm undertones that lean slightly toward the red end of the spectrum."
+  },
+  "fog": {
+    "ok": true,
+    "col": "A",
+    "row": 8,
+    "reasoning": "Fog is typically a light grayish-white color, which corresponds to a very desaturated red (appearing gray) at a light value."
+  },
+  "ash": {
+    "ok": true,
+    "col": "A",
+    "row": 2,
+    "reasoning": "Ash is typically a very dark grayish color, which corresponds to the darkest end of the lightness scale around red hues."
+  },
+  "smoke": {
+    "ok": true,
+    "col": "A",
+    "row": 2,
+    "reasoning": "Smoke is typically a dark grayish color, which corresponds to the red hue at very low lightness."
+  },
+  "slate": {
+    "ok": true,
+    "col": "D",
+    "row": 3,
+    "reasoning": "Slate is a dark bluish-gray rock, corresponding to the blue-green hue range around 108° with low lightness due to its characteristically dark appearance."
+  },
+  "bronze": {
+    "ok": true,
+    "col": "B",
+    "row": 3,
+    "reasoning": "Bronze is a dark metallic brownish-orange color that corresponds to approximately 36° on the color wheel with low lightness."
+  },
+  "honey": {
+    "ok": true,
+    "col": "C",
+    "row": 8,
+    "reasoning": "Honey has a golden yellow color which corresponds to approximately 72° on the hue wheel and appears as a light, bright shade."
+  },
+  "amber": {
+    "ok": true,
+    "col": "C",
+    "row": 7,
+    "reasoning": "Amber is a warm golden-yellow color that corresponds to approximately 72° on the hue spectrum with moderate lightness."
+  },
+  "sunflower": {
+    "ok": true,
+    "col": "D",
+    "row": 8,
+    "reasoning": "Sunflowers are primarily bright yellow, which corresponds to the yellow-green hue around 108° and a light brightness level."
+  }
+}
