@@ -1,3 +1,5 @@
+import { randomBytes } from 'crypto';
+
 const rooms = new Map();
 
 function generateCode() {
@@ -10,7 +12,7 @@ function generateCode() {
 }
 
 function generateToken() {
-  return Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  return randomBytes(24).toString('hex');
 }
 
 export function createRoom(socketId, playerName, mode) {

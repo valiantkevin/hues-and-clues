@@ -38,6 +38,7 @@ export function attachGameHandlers(io) {
       const { code: roomCode, room } = found;
       const player = room.players.find(p => p.socketId === socket.id);
       if (!player || player.sessionToken !== room.host) return;
+      if (room.gameState) return;  // game already started
       await startRound(io, roomCode, room, 1);
     });
 
@@ -48,6 +49,7 @@ export function attachGameHandlers(io) {
       if (!room.gameState || room.gameState.phase !== 'clue') return;
       const player = room.players.find(p => p.socketId === socket.id);
       if (!player) return;
+      if (typeof clue !== 'string' || clue.trim().length === 0 || clue.length > 200) return;
       room.gameState.clues.set(player.sessionToken, clue);
       if (room.gameState.clues.size >= connectedPlayers(room).length) {
         broadcastClues(io, roomCode, room);
@@ -61,6 +63,7 @@ export function attachGameHandlers(io) {
       if (!room.gameState || room.gameState.phase !== 'guess') return;
       const player = room.players.find(p => p.socketId === socket.id);
       if (!player) return;
+      if (typeof cellId !== 'number' || !Number.isInteger(cellId) || cellId < 0 || cellId > 99) return;
       room.gameState.guesses.set(player.sessionToken, cellId);
       if (room.gameState.guesses.size >= connectedPlayers(room).length) {
         scoreRound(io, roomCode, room);
@@ -73,6 +76,7 @@ export function attachGameHandlers(io) {
       const { code: roomCode, room } = found;
       const player = room.players.find(p => p.socketId === socket.id);
       if (!player || player.sessionToken !== room.host) return;
+      if (!room.gameState || room.gameState.phase !== 'reveal') return;
       if (room.gameState.round >= MAX_ROUNDS) {
         io.to(roomCode).emit('game-over', { finalScores: serializeScores(room) });
         room.gameState = null;
@@ -125,12 +129,16 @@ async function startRound(io, roomCode, room, roundNumber) {
   };
 
   if (room.mode === 'ai') {
-    const res = await fetch(`${API_BASE}/api/ai/clues`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ hue: cell.hue, sat: cell.sat, light: cell.light }),
-    });
-    room.gameState.aiClues = await res.json();
+    try {
+      const res = await fetch(`${API_BASE}/api/ai/clues`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hue: cell.hue, sat: cell.sat, light: cell.light }),
+      });
+      room.gameState.aiClues = res.ok ? await res.json() : { clue1: 'mystery', clue2: 'unknown' };
+    } catch {
+      room.gameState.aiClues = { clue1: 'mystery', clue2: 'unknown' };
+    }
     io.to(roomCode).emit('game-started', {
       round: roundNumber,
       secretColor: cell,
@@ -205,7 +213,7 @@ function serializeGameState(room) {
   return {
     phase: gs.phase,
     round: gs.round,
-    secretColor: gs.targetCell,
+    secretColor: gs.phase !== 'clue' ? gs.targetCell : null,
     mode: room.mode,
     aiClues: gs.aiClues,
     clues: gs.phase !== 'clue'
