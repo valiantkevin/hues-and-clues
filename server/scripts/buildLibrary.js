@@ -22,32 +22,119 @@ const DELAY_MS    = 150; // pause between API calls to avoid rate limits
 // ── Seed word list ────────────────────────────────────────────────────────────
 // Words with strong, near-universal color associations covering the full grid.
 const SEED_WORDS = [
-  // Col A — red (~0°)
+  // ── Reds (~0°) ──────────────────────────────────────────────────────────
   'ember', 'lava', 'blood', 'crimson', 'cherry', 'ruby', 'scarlet',
-  // Col B — orange-red (~36°)
+  'tomato', 'strawberry', 'poppy', 'flame', 'cardinal', 'garnet',
+  'burgundy', 'wine', 'pomegranate', 'raspberry', 'carnation',
+  'apple', 'cayenne', 'hibiscus', 'sangria', 'vermillion',
+  'redwood', 'amaranth', 'carmine', 'chili', 'lobster', 'claret',
+  'henna', 'maroon', 'cinnabar', 'alizarin', 'sanguine',
+  'merlot', 'port', 'auburn', 'titian', 'amaryllis', 'heliconia',
+
+  // ── Oranges (~36°) ──────────────────────────────────────────────────────
   'rust', 'brick', 'terracotta', 'copper', 'clay',
-  // Col C — yellow-green (~72°)
+  'orange', 'pumpkin', 'sunset', 'carrot', 'tangerine', 'tiger',
+  'marigold', 'sienna', 'paprika', 'persimmon', 'mango',
+  'apricot', 'marmalade', 'fox', 'ginger', 'cider',
+  'peach', 'butterscotch', 'caramel', 'toffee', 'cheddar',
+  'cantaloupe', 'adobe', 'ochre', 'yam', 'squash',
+  'nectarine', 'sherbet', 'melon', 'papaya', 'kumquat',
+  'tawny', 'russet', 'gamboge',
+
+  // ── Yellows (~72°) ──────────────────────────────────────────────────────
   'lime', 'citrus', 'banana', 'mustard', 'gold', 'butter',
-  // Col D — green (~108°)
+  'lemon', 'canary', 'sunshine', 'dandelion', 'pineapple',
+  'corn', 'hay', 'wheat', 'straw', 'saffron', 'turmeric',
+  'daffodil', 'buttercup', 'maize', 'goldenrod', 'chartreuse',
+  'sulfur', 'flax', 'jasmine', 'beeswax', 'custard',
+  'daisy', 'primrose', 'blonde', 'topaz', 'champagne',
+  'fawn', 'buff', 'khaki',
+
+  // ── Greens (~108°) ──────────────────────────────────────────────────────
   'grass', 'fern', 'leaf', 'shamrock', 'jungle',
-  // Col E — teal-green (~144°)
+  'forest', 'pine', 'emerald', 'jade', 'clover', 'basil',
+  'spinach', 'cedar', 'cucumber', 'kiwi', 'parsley',
+  'succulent', 'ivy', 'cactus', 'aloe', 'matcha',
+  'pickle', 'lichen', 'army', 'hunter', 'kelly',
+  'broccoli', 'sprout', 'fir', 'spruce', 'thyme',
+  'meadow', 'glade', 'pistachio', 'rosemary', 'pear',
+  'celery', 'wasabi', 'artichoke', 'chard', 'chive',
+  'oregano', 'dill', 'tarragon', 'watercress', 'arugula',
+
+  // ── Teal-greens (~144°) ─────────────────────────────────────────────────
   'mint', 'sage', 'seafoam', 'avocado', 'moss', 'olive',
-  // Col F — cyan (~180°)
+  'eucalyptus', 'willow', 'cypress', 'algae',
+  'seaweed', 'patina', 'celadon', 'viridian', 'asparagus',
+  'juniper', 'verdigris', 'malachite', 'absinthe', 'pea', 'fennel',
+
+  // ── Cyans (~180°) ───────────────────────────────────────────────────────
   'turquoise', 'teal', 'aqua', 'lagoon',
-  // Col G — blue (~216°)
+  'robin', 'peacock', 'cerulean', 'glacier', 'pool',
+  'tropical', 'reef', 'caribbean', 'bahama', 'iceberg',
+  'pacific', 'aquamarine', 'kingfisher',
+
+  // ── Blues (~216°) ───────────────────────────────────────────────────────
   'ocean', 'steel', 'denim', 'cobalt', 'cornflower', 'sky',
-  // Col H — deep blue (~252°)
+  'periwinkle', 'chambray', 'wedgwood', 'airforce', 'capri',
+  'carolina', 'haze', 'nordic', 'fjord', 'arctic',
+  'horizon', 'powder', 'waterfall', 'bluebell',
+  'adriatic', 'aegean', 'baltic', 'cloud', 'delphinium',
+  'azure', 'bluebird', 'jay', 'lobelia', 'azurite',
+
+  // ── Deep blues (~252°) ──────────────────────────────────────────────────
   'navy', 'midnight', 'indigo', 'twilight', 'sapphire',
-  // Col I — purple (~288°)
+  'royal', 'lapis', 'hyacinth', 'ultramarine', 'prussian',
+  'imperial', 'harbor', 'ink', 'storm', 'dusk',
+  'thunder', 'depths', 'cosmos', 'blueberry', 'abyss', 'larkspur',
+
+  // ── Purples (~288°) ─────────────────────────────────────────────────────
   'grape', 'plum', 'eggplant', 'amethyst', 'violet', 'lavender',
-  // Col J — pink/magenta (~324°)
+  'lilac', 'orchid', 'iris', 'wisteria', 'heather', 'thistle',
+  'mulberry', 'boysenberry', 'blackberry', 'mauve',
+  'byzantium', 'nightshade', 'elderberry', 'damson',
+  'purple', 'pansy', 'verbena', 'aster', 'currant',
+  'foxglove', 'freesia', 'tanzanite', 'viola', 'salvia', 'puce',
+
+  // ── Pinks / magentas (~324°) ────────────────────────────────────────────
   'flamingo', 'rose', 'blush', 'coral', 'fuchsia', 'magenta',
-  // Dark rows (row 1-2): very dark shades
+  'pink', 'bubblegum', 'watermelon', 'salmon', 'carnation',
+  'petal', 'blossom', 'ballet', 'cotton', 'cerise', 'rouge',
+  'lipstick', 'punch', 'peony', 'azalea', 'zinnia', 'rosewater',
+  'dragonfruit', 'petunia', 'phlox', 'magnolia', 'camellia',
+  'bougainvillea', 'cyclamen', 'anthurium', 'begonia',
+
+  // ── Very dark (rows 1-2) ────────────────────────────────────────────────
   'coal', 'charcoal', 'ebony', 'shadow', 'onyx',
-  // Light rows (row 9-10): very light/pastel shades
+  'tar', 'pitch', 'raven', 'night', 'obsidian', 'jet',
+  'soot', 'licorice', 'noir', 'crow', 'stout', 'porter',
+  'basalt', 'bistre',
+
+  // ── Grays / whites / lights (rows 8-10) ─────────────────────────────────
   'snow', 'ivory', 'cream', 'pearl', 'fog', 'ash', 'smoke', 'slate',
-  // Metal / earthy
+  'white', 'cotton', 'milk', 'chalk', 'linen', 'lace', 'alabaster',
+  'porcelain', 'marshmallow', 'vanilla', 'eggshell', 'bone',
+  'parchment', 'beige', 'ecru', 'seashell', 'bisque', 'ghost',
+  'frost', 'mist', 'dove', 'egret', 'swan',
+  'marble', 'pumice', 'limestone', 'granite',
+
+  // ── Browns / earthy ─────────────────────────────────────────────────────
   'bronze', 'honey', 'amber', 'sunflower',
+  'leather', 'mahogany', 'walnut', 'chestnut', 'hazel', 'mocha',
+  'coffee', 'espresso', 'cocoa', 'chocolate', 'tan', 'camel',
+  'taupe', 'burlap', 'cork', 'bamboo', 'sepia',
+  'brown', 'mud', 'earth', 'wood', 'bark',
+  'saddle', 'cognac', 'teak', 'hickory', 'maple', 'oak',
+  'pecan', 'almond', 'cashew', 'driftwood', 'pebble',
+  'stone', 'flint', 'sand', 'gravel', 'soil',
+  'cinnamon', 'nutmeg', 'umber', 'hematite', 'jasper',
+  'sandstone', 'latte', 'cappuccino', 'chai', 'tahini',
+  'tobacco', 'truffle', 'mushroom', 'bourbon', 'rum',
+  'whiskey', 'brandy', 'macchiato',
+
+  // ── Metals / silvers ────────────────────────────────────────────────────
+  'silver', 'platinum', 'chrome', 'mercury', 'titanium',
+  'nickel', 'gunmetal', 'iron', 'tin', 'zinc',
+  'pewter', 'graphite', 'lead', 'aluminum',
 ];
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
