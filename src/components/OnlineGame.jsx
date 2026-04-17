@@ -1,5 +1,5 @@
 // src/components/OnlineGame.jsx
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { T, ALL_COLORS, btn } from '../utils';
 import ColorGrid  from './ColorGrid';
 import ClueTag    from './ClueTag';
@@ -22,11 +22,17 @@ export default function OnlineGame({ onBack, socket }) {
   const [clueInput, setClueInput]   = useState('');
   const [clueError, setClueError]   = useState('');
   const [clueSubmitted, setClueSubmitted] = useState(false);
+  const [validating, setValidating] = useState(false);
 
   const names  = players.map(p => p.name);
   const colors = players.map((_, i) => ALL_COLORS[i]);
 
-  const myIndex = myPlayerIndex;
+  useEffect(() => {
+    setMyGuess(null);
+    setClueInput('');
+    setClueSubmitted(false);
+    setClueError('');
+  }, [round]);
 
   const totalScoresByName = Object.fromEntries(scores.map(s => [s.playerName, s.totalScore ?? 0]));
   const scoreArray = names.map(n => totalScoresByName[n] ?? 0);
@@ -37,7 +43,7 @@ export default function OnlineGame({ onBack, socket }) {
     if (phase === 'round-summary') {
       scores.forEach((s, i) => { if (s.guessId === id) o.push(`p${i}`); });
     }
-    if (phase === 'guess' && myGuess === id) o.push(`p${myIndex}`);
+    if (phase === 'guess' && myGuess === id) o.push(`p${myPlayerIndex}`);
     return [...new Set(o)];
   };
 
@@ -79,16 +85,24 @@ export default function OnlineGame({ onBack, socket }) {
                   onClick={async () => {
                     const word = clueInput.trim();
                     if (!word || word.includes(' ')) { setClueError('One word only'); return; }
-                    // Validate via API before submitting
-                    const res = await fetch('/api/ai/validate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ word }) });
-                    const v = await res.json();
-                    if (!v.ok) { setClueError(v.reason || 'Invalid word'); return; }
-                    submitClue(word);
-                    setClueSubmitted(true);
+                    setValidating(true);
+                    try {
+                      const res = await fetch('/api/ai/validate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ word }) });
+                      if (!res.ok) { setClueError('Validation failed, try again'); return; }
+                      const v = await res.json();
+                      if (!v.ok) { setClueError(v.reason || 'Invalid word'); return; }
+                      submitClue(word);
+                      setClueSubmitted(true);
+                    } catch {
+                      setClueError('Network error, try again');
+                    } finally {
+                      setValidating(false);
+                    }
                   }}
+                  disabled={validating}
                   style={btn(T.accent)}
                 >
-                  Lock In Clue
+                  {validating ? 'Checking…' : 'Lock In Clue'}
                 </button>
               </div>
             )}
@@ -130,7 +144,7 @@ export default function OnlineGame({ onBack, socket }) {
           <div style={{ textAlign:'center' }}>
             <div style={{ fontFamily:T.serif, fontSize:'1.8rem', color:T.text, marginBottom:8 }}>Game Over!</div>
             <div style={{ display:'flex', gap:8, justifyContent:'center', flexWrap:'wrap' }}>
-              {scores.sort((a,b) => b.totalScore - a.totalScore).map((s, i) => (
+              {[...scores].sort((a,b) => b.totalScore - a.totalScore).map((s, i) => (
                 <div key={s.playerName} style={{ padding:'8px 14px', background:T.surface, border:`1.5px solid ${T.border}`, borderRadius:8, textAlign:'center' }}>
                   <div style={{ fontFamily:T.sans, fontSize:'0.75rem', color:T.muted }}>{s.playerName}</div>
                   <div style={{ fontFamily:T.serif, fontSize:'1.6rem', color:T.text }}>{s.totalScore}</div>
