@@ -18,6 +18,7 @@ import PassGate from './components/screens/PassGate';
 import ClueEntryScreen from './components/screens/ClueEntryScreen';
 import GuessScreen from './components/screens/GuessScreen';
 import ScoreRevealScreen from './components/screens/ScoreRevealScreen';
+import OnlineRoot from './components/OnlineRoot';
 
 const FONT_LINK = (() => {
   if (!document.querySelector('#hc-fonts')) {
@@ -386,6 +387,25 @@ export default function App() {
     <div style={rootStyle}>
       <Header subtitle="A color deduction game" />
       <SetupScreen onStart={(mode, playerCount) => setGame({ mode, playerCount })} />
+      <div style={{ marginTop:24, width:"100%", maxWidth:520, textAlign:"center" }}>
+        <div style={{ height:1, background:T.border, marginBottom:20 }} />
+        <button
+          onClick={() => setGame({ mode: 'online' })}
+          style={{ ...btn('#2d6a9f', true), width:"100%" }}
+        >
+          🌐 Play Online
+        </button>
+        <p style={{ margin:"8px 0 0", fontSize:"0.62rem", color:T.faint, fontFamily:T.sans, letterSpacing:"0.06em" }}>
+          Join or create a room — up to 8 players
+        </p>
+      </div>
+    </div>
+  );
+
+  if (game.mode === 'online') return (
+    <div style={rootStyle}>
+      <Header subtitle="Online Multiplayer" onBack={() => setGame(null)} />
+      <OnlineRoot onBack={() => setGame(null)} />
     </div>
   );
 

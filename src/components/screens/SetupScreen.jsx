@@ -30,7 +30,6 @@ export default function SetupScreen({ onStart }) {
                 <div style={{ fontSize:"1.6rem" }}>{emoji}</div>
                 <div style={{ fontFamily:T.serif, fontSize:"1.05rem", color:selected?T.surface:T.text, lineHeight:1.2 }}>{title}</div>
                 <div style={{ fontFamily:T.sans, fontSize:"0.7rem", color:selected?"rgba(253,248,240,0.75)":T.muted, lineHeight:1.5 }}>{desc}</div>
-                {key==="human" && <div style={{ fontFamily:T.sans, fontSize:"0.58rem", color:selected?"rgba(253,248,240,0.5)":T.faint, letterSpacing:"0.08em" }}>🌐 online coming soon</div>}
               </button>
             );
           })}
