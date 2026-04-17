@@ -19,8 +19,8 @@ export default function OnlineLobby({ onBack, socket }) {
   const [nameError, setNameError]   = useState('');
 
   const inLobby = !!roomCode;
-  const myPlayer = players[0];
-  const canStart = amIHost && players.filter(p => p.connected).length >= 2;
+  const connectedCount = players.filter(p => p.connected).length;
+  const canStart = amIHost && connectedCount >= 2;
 
   if (phase !== 'lobby') return null; // OnlineGame takes over
 
@@ -53,7 +53,7 @@ export default function OnlineLobby({ onBack, socket }) {
             disabled={!canStart}
             style={{ ...btn(T.accent, true), width:'100%', opacity: canStart ? 1 : 0.35 }}
           >
-            {canStart ? 'Start Game →' : `Waiting for players… (${players.length}/2 min)`}
+            {canStart ? 'Start Game →' : `Waiting for players… (${connectedCount}/2 min)`}
           </button>
         )}
         {!amIHost && (
@@ -133,7 +133,7 @@ export default function OnlineLobby({ onBack, socket }) {
       />
       <input
         value={codeInput}
-        onChange={e => { setCodeInput(e.target.value.toUpperCase()); setNameError(''); }}
+        onChange={e => { setCodeInput(e.target.value.trim().toUpperCase()); setNameError(''); }}
         placeholder="Room code (e.g. ABC123)"
         maxLength={6}
         style={{ ...inputSt, width:'100%', letterSpacing:'0.2em' }}
