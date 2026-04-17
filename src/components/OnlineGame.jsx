@@ -37,7 +37,7 @@ export default function OnlineGame({ onBack, socket }) {
     if (phase === 'round-summary') {
       scores.forEach((s, i) => { if (s.guessId === id) o.push(`p${i}`); });
     }
-    if (myGuess === id) o.push(`p${myIndex}`);
+    if (phase === 'guess' && myGuess === id) o.push(`p${myIndex}`);
     return [...new Set(o)];
   };
 
