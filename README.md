@@ -1,16 +1,82 @@
-# React + Vite
+# Hues & Clues
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A color deduction game where players give and guess clues about secret colors. Built with React + Vite on the frontend and Hono + Socket.io on the backend.
 
-Currently, two official plugins are available:
+## Modes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**AI gives clues** — AI picks a secret color and gives two word clues. Players take turns guessing on a 10×10 color grid. Scored by Manhattan distance.
 
-## React Compiler
+**Players give clues** — Each player writes a one-word clue about the secret color. The AI judges how close each clue lands on the grid.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Online multiplayer** — Room-based real-time play via Socket.io. Host creates a room, shares the 6-character code, up to 8 players join. Both clue modes supported. Simultaneous play — everyone sees the secret color and submits at the same time.
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Layer | Tech |
+|-------|------|
+| Frontend | React 18, Vite |
+| API server | Hono (port 3001) |
+| Game server | Socket.io (port 3002) |
+| AI | Anthropic Claude API |
+| Tests | Vitest |
+
+## Project structure
+
+```
+src/
+  components/       # UI components (ColorGrid, OnlineLobby, OnlineGame, …)
+  hooks/
+    useSocket.js    # Socket.io client hook
+  utils.js          # Theme tokens, grid constants, scoring
+
+server/
+  gameState.js      # Grid + calcPoints + pickRandomCell
+  roomManager.js    # Room CRUD, session tokens, 15s reconnect timers
+  gameServer.js     # Socket.io event handlers
+  app.js            # Hono HTTP routes (AI clues, validate, judge)
+  index.js          # Starts both servers
+  data/
+    word-library.json  # Pre-computed AI responses for common color words
+```
+
+## Online multiplayer design
+
+- Server is single source of truth — secret color generated server-side
+- Session tokens (crypto-random) stored in localStorage for reconnect
+- 15-second reconnect window before player is dropped
+- 60-second phase timers for clue and guess submission
+- Secret color suppressed in socket events during clue phase
+
+## Dev setup
+
+```bash
+# Install deps
+npm install
+cd server && npm install && cd ..
+
+# Copy env (add your Anthropic key)
+cp server/.env.example server/.env
+
+# Run everything
+npm run dev:all
+```
+
+Open http://localhost:5173.
+
+## Testing
+
+```bash
+npm run test:unit    # Client tests (Vitest)
+npm run test:server  # Server tests (Vitest)
+```
+
+## Scoring
+
+| Distance (Manhattan) | Points |
+|----------------------|--------|
+| 0 (exact) | 3 |
+| ≤ 2 | 2 |
+| ≤ 4 | 1 |
+| > 4 | 0 |
+
+5 rounds per game.
